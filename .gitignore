@@ -10,6 +10,7 @@ packages/
 
 # Rider
 .idea/
+appsettings.json
 
 # Visual Studio Code
 .vscode/
