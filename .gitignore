@@ -10,7 +10,6 @@ packages/
 
 # Rider
 .idea/
-appsettings.json
 
 # Visual Studio Code
 .vscode/
@@ -118,3 +117,5 @@ Directory.Build.props
 # Temporary Files
 *.tmp
 *.temp
+
+appsettings.json
