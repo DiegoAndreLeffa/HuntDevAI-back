@@ -1,5 +1,6 @@
 using HuntDev.Application.Repositories;
 using HuntDev.Domain.Entities;
+using Microsoft.Extensions.Configuration;
 using MongoDB.Driver;
 
 namespace HuntDev.Infrastructure.Repositories;
@@ -8,11 +9,16 @@ public class JobRepository : IJobRepository
 {
 	private readonly IMongoCollection<Job> _jobsCollection;
 
-	public JobRepository()
+	public JobRepository(IConfiguration configuration)
 	{
-		var mongoClient = new MongoClient("mongodb://localhost:27017");
+		var connectionString = configuration.GetSection("MongoDbSettings:ConnectionString").Value;
+		var databaseName = configuration.GetSection("MongoDbSettings:DatabaseName").Value;
 
-		var mongoDatabase = mongoClient.GetDatabase("HuntDevDb");
+		if (string.IsNullOrEmpty(connectionString))
+			throw new ArgumentNullException("A Connection String do MongoDB não foi configurada!");
+
+		var mongoClient = new MongoClient(connectionString);
+		var mongoDatabase = mongoClient.GetDatabase(databaseName);
 
 		_jobsCollection = mongoDatabase.GetCollection<Job>("Jobs");
 	}
